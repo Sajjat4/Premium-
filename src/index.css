@@ -1,0 +1,244 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #0b0d11;
+    color: #f1f5f9;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono, code, pre {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Studio slim dark scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.38);
+}
+
+/* Premium Apple-inspired studio skin: restrained contrast, translucent surfaces and quiet hierarchy. */
+:root {
+  --studio-bg: #08090d;
+  --studio-panel: rgba(20, 22, 29, 0.88);
+  --studio-panel-raised: rgba(29, 32, 41, 0.86);
+  --studio-line: rgba(255, 255, 255, 0.085);
+  --studio-blue: #6ba6ff;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  background: var(--studio-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.studio-app {
+  background:
+    radial-gradient(ellipse at 50% -18%, rgba(92, 129, 190, 0.12), transparent 42%),
+    var(--studio-bg);
+}
+
+.studio-topbar {
+  background: rgba(15, 17, 23, 0.86) !important;
+  border-color: var(--studio-line) !important;
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+}
+
+.studio-topbar nav,
+.ai-director-panel > div:first-child,
+.studio-inspector,
+.studio-timeline {
+  background-color: var(--studio-panel) !important;
+  border-color: var(--studio-line) !important;
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+
+.studio-topbar button,
+.ai-director-panel button,
+.studio-inspector button,
+.studio-timeline button {
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.studio-topbar button:active,
+.ai-director-panel button:active,
+.studio-inspector button:active,
+.studio-timeline button:active {
+  transform: scale(0.985);
+}
+
+.studio-preview {
+  background:
+    radial-gradient(ellipse at 50% 46%, rgba(91, 126, 185, 0.10), transparent 42%),
+    #08090d !important;
+}
+
+.ai-director-panel input:focus,
+.ai-director-panel textarea:focus,
+.ai-director-panel select:focus,
+.studio-inspector input:focus,
+.studio-inspector select:focus {
+  outline: none;
+  border-color: rgba(110, 167, 255, 0.62) !important;
+  box-shadow: 0 0 0 3px rgba(76, 139, 239, 0.10);
+}
+
+.ai-director-panel textarea,
+.ai-director-panel input,
+.ai-director-panel select,
+.studio-inspector input,
+.studio-inspector select {
+  border-radius: 11px;
+}
+
+.studio-timeline {
+  background: rgba(16, 18, 24, 0.96) !important;
+  border-top-color: rgba(255, 255, 255, 0.11) !important;
+}
+
+/* Mobile: stack the director, preview and inspector; keep the timeline independently scrollable. */
+@media (max-width: 767px) {
+  .studio-app {
+    height: 100dvh !important;
+    min-height: 620px;
+  }
+
+  .studio-topbar {
+    height: auto !important;
+    min-height: 58px;
+    padding: 8px 10px !important;
+    gap: 8px !important;
+    flex-wrap: wrap;
+  }
+
+  .studio-topbar > div:first-child {
+    flex: 1 1 48%;
+    min-width: 0;
+  }
+
+  .studio-topbar nav {
+    order: 3;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    justify-content: flex-start;
+    border-radius: 12px;
+  }
+
+  .studio-topbar nav button {
+    padding: 7px 10px !important;
+    font-size: 10px !important;
+  }
+
+  .studio-topbar > div:last-child {
+    gap: 4px !important;
+  }
+
+  .studio-topbar > div:last-child > button:last-child {
+    padding: 8px 10px !important;
+    font-size: 10px !important;
+  }
+
+  .studio-workspace {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .studio-upper {
+    display: flex !important;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+    min-height: 0;
+    overscroll-behavior: contain;
+  }
+
+  .ai-director-panel {
+    width: 100% !important;
+    min-height: 310px;
+    max-height: 48dvh;
+    flex: 0 0 auto !important;
+    border-right: 0 !important;
+    border-bottom: 1px solid var(--studio-line);
+  }
+
+  .studio-preview {
+    flex: 0 0 auto !important;
+    min-height: 250px;
+    height: 32dvh;
+    padding: 10px !important;
+  }
+
+  .studio-preview > div {
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  .studio-inspector {
+    width: 100% !important;
+    max-height: 38dvh;
+    min-height: 240px;
+    flex: 0 0 auto !important;
+    border-left: 0 !important;
+    border-top: 1px solid var(--studio-line);
+  }
+
+  .studio-timeline {
+    height: 260px !important;
+    max-height: 34dvh;
+    min-height: 220px;
+  }
+
+  .studio-timeline > div:first-child {
+    overflow-x: auto;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+
+  .studio-timeline > div:first-child > div:first-of-type {
+    min-width: max-content;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

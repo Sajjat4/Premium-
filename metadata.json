@@ -1,0 +1,6 @@
+{
+  "name": "Kineo Studio",
+  "description": "AI Motion Graphics, Auto-VFX & Reference-Driven Video Studio powered by Opus Motion Library.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
